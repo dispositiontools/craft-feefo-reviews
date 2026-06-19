@@ -1,0 +1,88 @@
+{# @var plugin \dispositiontools\feeforeviews\FeefoReviews #}
+{# @var settings \dispositiontools\feeforeviews\models\Settings #}
+
+{% import '_includes/forms.twig' as forms %}
+
+
+      <div id="feeforeviews-feefoMerchantIdentifier" class="nested-fields ">
+            {{ forms.autosuggestField({
+                label: "Feefo Merchant Identifier",
+                instructions: ' ',
+                id: 'feefoMerchantIdentifier',
+                class: 'ltr',
+                suggestEnvVars: true,
+                suggestAliases: true,
+                name: 'feefoMerchantIdentifier',
+                value: settings.feefoMerchantIdentifier,
+                errors: settings.getErrors('feefoMerchantIdentifier')
+            }) }}
+        </div>
+
+         <div id="feeforeviews-feefoApikey" class="nested-fields ">
+            {{ forms.autosuggestField({
+                label: "Feefo Api Key",
+                instructions: ' ',
+                id: 'feefoApikey',
+                class: 'ltr',
+                suggestEnvVars: true,
+                suggestAliases: true,
+                name: 'feefoApikey',
+                value: settings.feefoApikey,
+                errors: settings.getErrors('feefoApikey')
+            }) }}
+        </div>
+
+
+        <div id="feeforeviews-feefoClientId" class="nested-fields ">
+            {{ forms.autosuggestField({
+                label: "Feefo Client Id",
+                instructions: ' ',
+                id: 'feefoClientId',
+                class: 'ltr',
+                suggestEnvVars: true,
+                suggestAliases: true,
+                name: 'feefoClientId',
+                value: settings.feefoClientId,
+                errors: settings.getErrors('feefoClientId')
+            }) }}
+        </div>
+
+        <div id="feeforeviews-feefoClientSecret" class="nested-fields ">
+            {{ forms.autosuggestField({
+                label: "Feefo Client Secret",
+                instructions: ' ',
+                id: 'feefoClientSecret',
+                class: 'ltr',
+                suggestEnvVars: true,
+                suggestAliases: true,
+                name: 'feefoClientSecret',
+                value: settings.feefoClientSecret,
+                errors: settings.getErrors('feefoClientSecret')
+            }) }}
+        </div>
+
+         <div id="feeforeviews-feefoId" class="nested-fields ">
+            {{ forms.autosuggestField({
+                label: "Feefo Id",
+                instructions: ' ',
+                id: 'feefoId',
+                class: 'ltr',
+                suggestEnvVars: true,
+                suggestAliases: true,
+                name: 'feefoId',
+                value: settings.feefoId,
+                errors: settings.getErrors('feefoId')
+            }) }}
+        </div>
+ 
+ 
+
+
+{{ forms.checkboxSelectField({
+    label: 'Product types'|t('feefo-reviews'),
+    instructions: 'Choose which product types should send Feefo product review prompts.'|t('feefo-reviews'),
+    id: 'productTypeIds',
+    name: 'productTypeIds',
+    options: productTypeOptions,
+    values: settings.productTypeIds,
+}) }}
